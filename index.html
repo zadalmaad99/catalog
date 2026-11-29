@@ -2134,6 +2134,86 @@
     .dest-card .od-dialog-actions button:first-child { background:#f1ece8; color:#5b6472; }
     .dest-card .od-dialog-ok-btn { background:linear-gradient(135deg,#ff7a5a,#e85d3a); color:#fff; }
   </style>
+  <style id="home-ui-v2">
+    /* ── Home screen v2: header, summary hero, filter chips, folder hero cards, floating dock ── */
+    .home-hero{position:relative;overflow:hidden;border-radius:22px;padding:18px;margin-bottom:12px;color:#fff;
+      background:linear-gradient(135deg,#1a1a2e 0%,#2d2d4e 55%,#c44828 140%);box-shadow:0 12px 28px rgba(26,26,46,.22)}
+    .home-hero::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;top:-80px;inset-inline-end:-50px;
+      background:radial-gradient(circle,rgba(255,122,90,.55),transparent 70%)}
+    .home-hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
+    .home-hero-stat{border-radius:16px;padding:10px 8px;text-align:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14)}
+    .home-hero-stat b{display:block;font-size:1.45rem;font-weight:900;line-height:1.15;color:#fff}
+    .home-hero-stat span{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.75)}
+
+    @media (max-width:639px){
+      header.sticky{height:64px !important}
+      header.sticky > div{height:63px !important}
+      #header-logo-wrap{width:40px !important;height:40px !important;border-radius:14px !important;box-shadow:0 4px 12px rgba(26,26,46,.10)}
+      #app-lang-switch > button{width:36px !important;height:36px !important}
+      #trash-btn,#add-folder-btn,#add-btn,#side-menu-btn,#notif-bell-wrap > button{height:40px !important;border-radius:12px !important;transition:transform .15s ease-out}
+      #side-menu-btn,#notif-bell-wrap > button{width:40px !important}
+      #trash-btn:active,#add-folder-btn:active,#add-btn:active,#side-menu-btn:active{transform:scale(.97)}
+
+      /* filters: 2x2 grid of soft rounded-rectangle buttons */
+      #global-search-bar > div{background:transparent !important;border:none !important;box-shadow:none !important;padding:0 !important;margin-bottom:14px !important;
+        -webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+      #adv-search-panel{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;overflow:visible}
+      #adv-search-panel .fancy-select{width:100%;min-width:0}
+      #adv-search-panel .fancy-select-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100% !important;height:50px !important;
+        border-radius:14px !important;padding:0 14px !important;font-size:.86rem !important;font-weight:700;white-space:nowrap}
+      #adv-search-panel select:not(.fancy-select-btn){border-radius:14px !important}
+
+      /* folders: full-width hero cards */
+      #folders-grid{grid-template-columns:1fr !important;gap:16px !important}
+      #folders-grid .folder-card{padding:12px !important;border-radius:24px !important}
+      #folders-grid .folder-preview-collage{aspect-ratio:4/3;height:auto !important;width:100% !important;border-radius:18px;overflow:hidden;margin-bottom:12px}
+      #folders-grid .folder-preview-collage-grid{height:100%}
+      #folders-grid .folder-card p:first-of-type{font-size:1.15rem}
+      #folders-grid .folder-card > p{font-size:.85rem}
+      #folders-grid .folder-menu-btn{width:44px;height:44px;top:20px;right:20px;border-radius:14px}
+
+      /* floating dock */
+      #app-bottom-tabs{left:14px !important;right:14px !important;bottom:calc(10px + env(safe-area-inset-bottom)) !important;border-radius:18px;
+        padding:6px !important;box-shadow:0 12px 32px rgba(26,26,46,.18) !important}
+      #app-bottom-tabs button{flex-direction:row;justify-content:center;gap:8px;min-height:48px;border-radius:13px;font-size:.82rem}
+      #folders-view,#orders-view{padding-bottom:92px !important}
+    }
+    @media (max-width:639px){
+      html:not([data-theme="dark"]) body{background:linear-gradient(180deg,#fdf6f0 0%,#fff 45%,#fdf6f0 100%) fixed}
+      html:not([data-theme="dark"]) #adv-search-panel .fancy-select-btn,html:not([data-theme="dark"]) #adv-search-panel select{background:#fff !important;border:1px solid #f0ddd2 !important;color:#1a1a2e;box-shadow:0 3px 10px rgba(26,26,46,.06)}
+      html:not([data-theme="dark"]) #folders-grid .folder-card{background:#fff;box-shadow:0 10px 30px rgba(26,26,46,.10) !important}
+      html:not([data-theme="dark"]) #app-bottom-tabs{background:rgba(255,255,255,.96) !important;border:1px solid #f1e4da}
+      html:not([data-theme="dark"]) #app-bottom-tabs button.active{color:#fff;background:linear-gradient(135deg,#ff7a5a,#e85d3a);box-shadow:0 6px 16px rgba(232,93,58,.35)}
+    }
+  </style>
+  <style id="folder-ui-v2">
+    /* ── Inside a folder v2: toolbar card + polished photo cards (same look as the home screen) ── */
+    @media (max-width:639px){
+      #folder-interior .breadcrumb-bar{flex-wrap:wrap;gap:8px;padding:12px !important;border-radius:22px;margin-bottom:14px !important;justify-content:flex-start !important}
+      #folder-interior .breadcrumb-bar > div:first-child{flex:1 0 100%;min-width:0;font-size:.95rem;font-weight:800;padding:0 2px 2px}
+      #folder-interior #breadcrumb-folder-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      #folder-interior #breadcrumb-view-toggle-btn{width:46px;height:46px;border-radius:15px !important;padding:0 !important}
+      #folder-interior #breadcrumb-select-all-btn{flex:1;justify-content:center;height:46px;border-radius:15px !important;font-size:.84rem !important;gap:7px !important}
+      #folder-interior .bc-dl-btn{width:46px !important;height:46px !important;border-radius:15px !important}
+      #folder-interior .bc-dl-btn .bc-dl-icon{width:20px;height:20px}
+      #folder-interior #breadcrumb-view-toggle-btn:active,#folder-interior #breadcrumb-select-all-btn:active{transform:scale(.97)}
+
+      #models-grid{gap:12px !important}
+      #models-grid .model-card{border-radius:22px !important;border:none !important}
+      /* the round selector gets its own corner: the age/gender/season badges start below it */
+      #models-grid .card-checkbox-wrap{top:8px;right:8px}
+      #models-grid .card-checkbox{width:30px;height:30px;border-radius:10px;background-color:rgba(0,0,0,.28)}
+      #models-grid .card-checkbox:checked{background-color:#e85d3a;background-size:17px}
+      #models-grid .model-card:has(.card-checkbox-wrap) .absolute.top-2.right-2.flex-col{top:46px}
+      #models-grid .model-card.selected{outline:3px solid #e85d3a;outline-offset:-3px}
+    }
+    @media (max-width:639px){
+      html:not([data-theme="dark"]) #folder-interior .breadcrumb-bar{background:#fff;border:1px solid #f1e4da;box-shadow:0 8px 24px rgba(26,26,46,.08)}
+      html:not([data-theme="dark"]) #folder-interior #breadcrumb-view-toggle-btn,
+      html:not([data-theme="dark"]) #folder-interior #breadcrumb-select-all-btn{background:#fdf6f0 !important;border-color:#f0ddd2 !important}
+      html:not([data-theme="dark"]) #models-grid .model-card{box-shadow:0 10px 24px rgba(26,26,46,.14)}
+    }
+  </style>
 </head>
 <body class="min-h-screen">
 
@@ -2933,6 +3013,8 @@ service cloud.firestore {
 
     <!-- ═══════════════ FOLDERS VIEW (home) ═══════════════ -->
     <div id="folders-view" class="hidden">
+      <!-- Summary of the folders this account can see -->
+      <div id="home-hero" class="home-hero hidden"></div>
       <!-- Folders grid -->
       <div id="folders-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
       </div>
@@ -5781,6 +5863,18 @@ service cloud.firestore {
         </div>`;
     }
 
+    function renderHomeHero(folders) {
+      const el = document.getElementById('home-hero'); if (!el) return;
+      const ids = new Set(folders.map(f => f.id));
+      const models = allModels.filter(m => ids.has(m.folderId));
+      const sold = models.filter(m => m.soldOut).length;
+      const lang = window._appLang || 'ar';
+      const L = ({ ar: ['المجلدات', 'الموديلات', 'نفدت'], ku: ['فۆڵدەر', 'مۆدێل', 'نەماوە'], en: ['Folders', 'Models', 'Sold out'] })[lang] || ['Folders', 'Models', 'Sold out'];
+      el.classList.toggle('hidden', !folders.length);
+      el.innerHTML = '<div class="home-hero-stats">' + [folders.length, models.length, sold]
+        .map((v, i) => '<div class="home-hero-stat"><b>' + v + '</b><span>' + L[i] + '</span></div>').join('') + '</div>';
+    }
+
     function renderFolders() {
       // Don't render yet if we're still waiting on the managed_users permission
       // check (window._currentUserAllowedFolders may still be undefined/stale).
@@ -5812,6 +5906,7 @@ service cloud.firestore {
           badge.classList.remove("flex");
         }
       }
+      renderHomeHero(activeFolders);
       if (!activeFolders.length) {
         grid.innerHTML = '';
         grid.classList.add("hidden");
