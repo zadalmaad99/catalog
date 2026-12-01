@@ -12395,7 +12395,9 @@ Use a negative number to reduce (e.g. 5000 or -5000):`, '5000');
         key: `meal:${o.id || ''}`,
         name: String(o.name || ''),
         way: String(o.shippingMode || ''),
+        // purchase price of every piece + the transport, as one amount (the Catalog's own TOTAL IQD)
         amount: Math.round(items.reduce((s, it) => s + (((parseFloat(it.unitPriceCny) || 0) / cnyRate + feePerPiece + shipPerPiece) * iqdRate) * (parseInt(it.quantity) || 0), 0)),
+        shipping: Math.round((parseFloat(o.shippingTotalUsd) || 0) * iqdRate),
       };
       const b = _sonbolaButton();
       if (b) { b.disabled = true; b.textContent = 'Preparing…'; }
