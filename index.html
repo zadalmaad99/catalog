@@ -12390,6 +12390,13 @@ Use a negative number to reduce (e.g. 5000 or -5000):`, '5000');
           imageUrl: _sonbolaPictureUrl(it.imageUrl),
         })),
       };
+      // the shipment itself, as one record: the whole meal's cost in IQD and how it travelled
+      payload.meal = {
+        key: `meal:${o.id || ''}`,
+        name: String(o.name || ''),
+        way: String(o.shippingMode || ''),
+        amount: Math.round(items.reduce((s, it) => s + (((parseFloat(it.unitPriceCny) || 0) / cnyRate + feePerPiece + shipPerPiece) * iqdRate) * (parseInt(it.quantity) || 0), 0)),
+      };
       const b = _sonbolaButton();
       if (b) { b.disabled = true; b.textContent = 'Preparing…'; }
       window.SonbolaBridge.sendShipment(JSON.stringify(payload));
